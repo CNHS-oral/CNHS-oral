@@ -1,5 +1,7 @@
 # CNHS-oral
 
+By: Yue Fan, Shibo Chen, Yaoda Hu, Chunhao Li, Yang Su, Xin Xia, Ruiming Zhong, Fangxu Yan, Shuwen Guan, Zijun Yue, Xiaoli Zhu, Yingying Zhu, Wenwen Diao, Shuting Yu, Huijing He, Cheng Zhang, Zhiwei Leng, Jun Wang, Xiao Zhang, Guangliang Shan and Xingming Chen.
+
 ## China National Health Survey oral microbiome study
 
 **Oral Microbiome Profiling in the China National Health Survey (CNHS): A Population-Based Cohort Study Using 16S rRNA Gene V3-V4 Amplicon and Shotgun Metagenomic Sequencing (Peking Union Medical College Hospital)**
@@ -30,7 +32,8 @@ Input origins, synthetic construction and links to the paper figures are describ
 
 ### Supporting data
 
-Generate entirely synthetic microbiome tables, covariates and five binary outcome labels. Labels are sampled directly; no clinical classification or MetS derivation is implemented. The default example contains 600 amplicon and 240 shotgun samples.
+- **Mock phenotypes and microbiome data:** The `Mock_data/` folder contains simulated phenotypes, microbiome abundances and supporting input tables for testing the downstream analysis code in this repository. The default example contains 600 amplicon and 240 shotgun samples. Binary outcome labels are sampled directly; clinical classification and MetS derivation are not implemented.
+- **CNHS oral microbiome sequencing data:** The study GSA accession is [CRA050844](https://ngdc.cncb.ac.cn/gsa/browse/CRA050844). See the accession record for available sequencing data and access information.
 
 Code: [`Mock_data/`](Mock_data/).
 
@@ -84,7 +87,7 @@ Code: [`microbiome_variance/`](microbiome_variance/).
 
 ### Microbial signatures of metabolic phenotypes
 
-Use a 90/10 train/test partition for five binary tasks and nine continuous targets. Fit clustering, feature screening and categorical encoding on the training partition. Transform inputs with `2*x-1` and scale continuous targets to [0,1] using cohort minima and maxima. The shared MLP has widths 256 and 128, dropout 0.1, Adam learning rate 0.008 and 300 epochs. Compare Random Forest, XGBoost, CatBoost and TabNet. Core-module features use a predefined synthetic fixture. Select the checkpoint by test-partition MetS AUROC. All task heads use sigmoid outputs.
+Use a 90/10 train/test partition for five binary tasks and nine continuous targets. Fit clustering, feature screening and categorical encoding on the training partition. Transform inputs with `2*x-1` and scale continuous targets to [0,1] using cohort minima and maxima. The shared MLP has widths 256 and 128, dropout 0.1, Adam learning rate 0.008 and 300 epochs. Compare Random Forest, XGBoost, CatBoost and TabNet for MetS classification. Core-module features are calculated from the supplied network module assignments, which the example derives from synthetic correlation matrices. Select the checkpoint by test-partition MetS AUROC. All task heads use sigmoid outputs.
 
 Code: [`health_disease_prediction/`](health_disease_prediction/).
 
@@ -120,7 +123,7 @@ Code: [`plots/`](plots/).
 
 ### Installation and code use instructions
 
-Use R and Python in separate project environments. Reference package versions are listed in `requirements-tested.txt`.
+Use R and Python in separate project environments. Reference Python package versions are listed in `requirements-tested.txt`. R dependencies are listed in `install_dependencies.R`.
 
 ```sh
 Rscript install_dependencies.R
