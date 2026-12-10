@@ -19,3 +19,8 @@ For Prevotella, Veillonella and Neisseria, pathway contributions are compared wi
 ## Compound relationships
 
 `compound_mapping.R` joins pathway–compound IDs and substrate/intermediate/product roles to compound names. It counts relationship occurrences and joins the MetS pathway association z-scores and formal screening results. Outputs include all annotated relationships, compound frequencies and selected-pathway flow plots. Supplied relationship and name tables are synthetic. Frequency and association direction support descriptive prioritisation; biological relevance requires interpretation and is not assigned by this script.
+
+
+Species contribution analysis compares each selected Neisseria, Prevotella or Veillonella species with other contributors to each pathway. It retains the ratios of summed pathway contributions and summed taxonomic abundances across samples. The statistic is pathway share minus taxonomic share. Each of 1,000 bootstrap draws resamples the same sample IDs for both inputs and recomputes both ratios. The same draws are used across species–pathway comparisons.
+
+The 95% interval uses bootstrap percentiles. The approximate two-sided raw p-value is `(1 + sum(abs(bootstrap_difference - observed_difference) >= abs(observed_difference))) / 1001`. Samples are treated as independent sampling units. No multiple-testing correction or significance-based feature selection is applied in this module. Undefined totals, incomplete valid resamples and degenerate bootstrap distributions are identified in the status column; unavailable p-values remain missing. Outputs include both shares, their difference, its interval, raw p-value and the valid resample count. The plot displays the two shares; the interval and p-value concern their difference.
