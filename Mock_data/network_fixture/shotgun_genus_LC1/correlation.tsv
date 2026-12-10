@@ -1,0 +1,13 @@
+	Neisseria	Prevotella	Veillonella	Haemophilus	Fusobacterium	Streptococcus	Leptotrichia	Porphyromonas	Rothia	Actinomyces	Alloprevotella	Capnocytophaga
+Neisseria	1	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5
+Prevotella	-0.5	1	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65
+Veillonella	0.65	-0.5	1	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5
+Haemophilus	-0.5	0.65	-0.5	1	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65
+Fusobacterium	0.65	-0.5	0.65	-0.5	1	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5
+Streptococcus	-0.5	0.65	-0.5	0.65	-0.5	1	-0.5	0.65	-0.5	0.65	-0.5	0.65
+Leptotrichia	0.65	-0.5	0.65	-0.5	0.65	-0.5	1	-0.5	0.65	-0.5	0.65	-0.5
+Porphyromonas	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	1	-0.5	0.65	-0.5	0.65
+Rothia	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	1	-0.5	0.65	-0.5
+Actinomyces	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	1	-0.5	0.65
+Alloprevotella	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	1	-0.5
+Capnocytophaga	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	0.65	-0.5	1

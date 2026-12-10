@@ -1,0 +1,13 @@
+	Neisseria	Prevotella	Veillonella	Haemophilus	Fusobacterium	Streptococcus	Leptotrichia	Porphyromonas	Rothia	Actinomyces	Alloprevotella	Capnocytophaga
+Neisseria	0	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04
+Prevotella	5e-04	0	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04
+Veillonella	5e-04	5e-04	0	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04
+Haemophilus	5e-04	5e-04	5e-04	0	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04
+Fusobacterium	5e-04	5e-04	5e-04	5e-04	0	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04
+Streptococcus	5e-04	5e-04	5e-04	5e-04	5e-04	0	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04
+Leptotrichia	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	0	5e-04	5e-04	5e-04	5e-04	5e-04
+Porphyromonas	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	0	5e-04	5e-04	5e-04	5e-04
+Rothia	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	0	5e-04	5e-04	5e-04
+Actinomyces	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	0	5e-04	5e-04
+Alloprevotella	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	0	5e-04
+Capnocytophaga	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	5e-04	0
