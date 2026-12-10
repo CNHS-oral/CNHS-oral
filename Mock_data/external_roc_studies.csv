@@ -1,0 +1,7 @@
+"study","disease","level"
+"SIM_STUDY_1","periodontitis_shotgun","species"
+"SIM_STUDY_2","periodontitis_16S","genus"
+"SIM_STUDY_3","head_neck_cancer","genus"
+"SIM_STUDY_4","laryngeal_cancer","genus"
+"SIM_STUDY_5","breast_cancer","genus"
+"SIM_STUDY_6","tooth_decay","species"

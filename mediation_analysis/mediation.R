@@ -1,0 +1,56 @@
+source('r_scripts_library/common.R');require_packages(c('mediation','digest'))
+d<-read_metadata();covars<-c('age','sex','ethnicity','province')
+paths<-read_matrix('pathway_counts.csv');strat<-read_matrix('pathway_stratified.csv');genus<-read_matrix('genus_relative.csv')
+path_ids<-colnames(paths)[1:8]
+contributing_genus<-c('Prevotella','Prevotella','Neisseria','Neisseria','Neisseria','Neisseria','Neisseria','Prevotella')
+strat_ids<-paste(path_ids,contributing_genus,sep='|')
+cp<-clr(paths);cs<-clr(strat);cg<-clr(genus)
+features<-c(setNames(lapply(strat_ids,function(v)setNames(cs[,v],rownames(cs))),paste0('stratified:',strat_ids)),
+ setNames(lapply(path_ids,function(v)setNames(cp[,v],rownames(cp))),paste0('pathway:',path_ids)),
+ setNames(lapply(c('Neisseria','Prevotella','Veillonella'),function(v)setNames(cg[,v],rownames(cg))),paste0('genus:',c('Neisseria','Prevotella','Veillonella'))),
+ setNames(lapply(c('fpg','dbp','tg'),function(v)setNames(d[[v]],rownames(d))),paste0('clinical:',c('fpg','dbp','tg'))))
+jobs<-expand.grid(feature=names(features),outcome=c('MetS','OB','HTN','T2DM','DLD'),stringsAsFactors=FALSE)
+dir.create('results/mediation_cache',showWarnings=FALSE)
+fit_job<-function(i){
+ feature<-jobs$feature[i];outcome<-jobs$outcome[i];v<-features[[feature]]
+ dat<-d[names(v),];dat$mediator<-as.numeric(v);dat$outcome<-dat[[outcome]]
+ dat<-dat[complete.cases(dat[,c('mediator','outcome','high_salt_fat',covars)]),]
+ design<-model.matrix(reformulate(covars),dat)[,-1,drop=FALSE];colnames(design)<-make.names(colnames(design))
+ dat<-cbind(dat[,c('mediator','outcome','high_salt_fat')],design);model_covars<-colnames(design)
+ key<-digest::digest(list(feature,outcome,dat,config$mediation_sims,config$seed,'binomial_bootstrap_v1'))
+ file<-file.path(cache_dir,paste0(key,'.rds'))
+ if(file.exists(file))return(readRDS(file))
+ results<-list()
+ for(direction in c('forward','reverse')){
+  if(direction=='forward'){
+   model.m<-lm(reformulate(c('high_salt_fat',model_covars),'mediator'),data=dat)
+   model.y<-glm(reformulate(c('high_salt_fat','mediator',model_covars),'outcome'),data=dat,family=binomial())
+   mediator_name<-'mediator'
+  }else{
+   model.m<-glm(reformulate(c('high_salt_fat',model_covars),'outcome'),data=dat,family=binomial())
+   model.y<-lm(reformulate(c('high_salt_fat','outcome',model_covars),'mediator'),data=dat)
+   mediator_name<-'outcome'
+  }
+  model.m$call$formula<-formula(model.m)
+  model.y$call$formula<-formula(model.y)
+  set.seed(config$seed+i)
+  fit<-mediation::mediate(model.m,model.y,treat='high_salt_fat',mediator=mediator_name,boot=TRUE,sims=config$mediation_sims,boot.ci.type='perc')
+  results[[direction]]<-data.frame(feature,outcome,direction,n=nrow(dat),ACME=fit$d.avg,ACME_p=fit$d.avg.p,ADE=fit$z.avg,ADE_p=fit$z.avg.p,proportion=fit$n.avg,proportion_p=fit$n.avg.p,total=fit$tau.coef,total_p=fit$tau.p)
+ }
+ result<-do.call(rbind,results);saveRDS(result,file);result
+}
+cache_dir<-normalizePath('results/mediation_cache',winslash='/')
+workers<-as.integer(Sys.getenv('CNHS_WORKERS','4'));workers<-max(1,min(workers,4))
+if(workers>1){
+ cl<-parallel::makePSOCKcluster(workers,outfile='logs/mediation_workers.log')
+ parallel::clusterCall(cl,function(lib).libPaths(lib),.libPaths())
+ parallel::clusterExport(cl,c('jobs','features','d','covars','config','cache_dir','fit_job'),envir=environment())
+ results<-tryCatch(parallel::parLapplyLB(cl,seq_len(nrow(jobs)),fit_job),finally=parallel::stopCluster(cl))
+}else results<-lapply(seq_len(nrow(jobs)),fit_job)
+r<-do.call(rbind,results);r$panel<-ifelse(startsWith(r$feature,'stratified:'),'Figure5','FigureS24')
+r$FDR<-ave(r$ACME_p,r$direction,r$panel,FUN=function(p)p.adjust(p,'BH'));write_result(r,'mediation_all')
+f<-r[r$direction=='forward',];rev<-r[r$direction=='reverse',]
+f$reverse_proportion<-rev$proportion[match(paste(f$feature,f$outcome),paste(rev$feature,rev$outcome))]
+f$stronger_forward<-is.finite(f$proportion)&is.finite(f$reverse_proportion)&abs(f$proportion)>abs(f$reverse_proportion)
+write_result(f[f$panel=='Figure5'&f$FDR<.05&f$ACME>0&f$stronger_forward,],'Figure5b_mediation')
+write_result(f[f$panel=='FigureS24'&f$ACME_p<.10,],'FigureS24_mediation')

@@ -1,0 +1,10 @@
+if(Sys.getenv('CNHS_PREPARING')!='1')stop('Use prepare_mock_data.R.')
+source('r_scripts_library/common.R')
+a<-read.csv('Mock_data/pathway_annotation.csv')
+# Simulate the pathway-compound relationship and compound-name input tables.
+compound_ids<-c('SIM-CPD-GLU','SIM-CPD-ASP','SIM-CPD-INTERMEDIATE')
+names<-data.frame(Compounds_ID=compound_ids,Compounds_name=c('L-glutamate','L-aspartate','Synthetic intermediate'))
+links<-data.frame(Pathways_ID=a$pathway,Compounds_ID=ifelse(a$metabolite=='L-glutamate',compound_ids[1],compound_ids[2]),Type=a$role)
+links<-rbind(links,data.frame(Pathways_ID=a$pathway[seq(1,nrow(a),3)],Compounds_ID=compound_ids[3],Type='intermediate'))
+write.csv(links,'Mock_data/pathway_compound_links.csv',row.names=FALSE)
+write.csv(names,'Mock_data/compound_names.csv',row.names=FALSE)

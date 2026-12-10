@@ -1,0 +1,5 @@
+lib<-Sys.getenv('CNHS_R_LIBRARY',unset='Rlibrary')
+dir.create(lib,recursive=TRUE,showWarnings=FALSE);.libPaths(c(lib,.libPaths()))
+cran<-c('clusterSim','digest','vegan','cluster','uwot','fpc','iNEXT','mediation','ape','igraph','dynamicTreeCut','WGCNA','ggplot2','pROC','BiocManager')
+install.packages(setdiff(cran,rownames(installed.packages())),lib=lib,repos='https://cloud.r-project.org')
+BiocManager::install(c('ANCOMBC','DirichletMultinomial','phyloseq','impute','preprocessCore','GO.db','AnnotationDbi'),lib=lib,ask=FALSE,update=FALSE)
